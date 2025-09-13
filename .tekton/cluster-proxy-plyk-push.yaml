@@ -122,7 +122,7 @@ spec:
           - name: pipelinerun-uid
             value: $(context.pipelineRun.uid)
         taskRef:
-          bundle: quay.io/redhat-appstudio-tekton-catalog/task-init:0.2@sha256:d1c3aba61f8df742a5d69e6790f8807cb692d03af7e627b541a5acdd59d7ad02
+          bundle: quay.io/redhat-appstudio-tekton-catalog/task-init:0.2@sha256:c158db5463517c59c51079bae3a8bc24348eec187c33c36829f7c6bce8d00c89
           name: init
       - name: clone-repository
         params:
@@ -133,7 +133,7 @@ spec:
         runAfter:
           - init
         taskRef:
-          bundle: quay.io/redhat-appstudio-tekton-catalog/task-git-clone:0.1@sha256:b99d377c3e28fad51009849f6ba3a1bc47d1dc4c46f470ea12ed7b1b444599d7
+          bundle: quay.io/redhat-appstudio-tekton-catalog/task-git-clone:0.1@sha256:c644bf9a00ecc120cc315b046883f988f57e959c89f0eae12d6f659ada5712ac
           name: git-clone
         when:
           - input: $(tasks.init.results.build)
@@ -152,7 +152,7 @@ spec:
         runAfter:
           - clone-repository
         taskRef:
-          bundle: quay.io/redhat-appstudio-tekton-catalog/task-prefetch-dependencies:0.2@sha256:dd23af2a87cd42b321de6ae969b0e130c0ef2d8ce610bb1f97d40f1a5c23cab0
+          bundle: quay.io/redhat-appstudio-tekton-catalog/task-prefetch-dependencies:0.2@sha256:7431775bd4c2f0c1c7960e59a76181e6c5ceb218d64f9ab9be4ed74a011580c0
           name: prefetch-dependencies
         when:
           - input: $(params.hermetic)
@@ -181,7 +181,7 @@ spec:
         runAfter:
           - prefetch-dependencies
         taskRef:
-          bundle: quay.io/redhat-appstudio-tekton-catalog/task-buildah:0.4@sha256:5b6749cc420838991ba2d1867e9800b19f5d804a1aaa0df5aeed72b0c175cafe
+          bundle: quay.io/redhat-appstudio-tekton-catalog/task-buildah:0.4@sha256:af07e267614a77fac2406a4ab8d2615a69bfb5ccbdb774df8dd8d6cb85fecc7e
           name: buildah
         when:
           - input: $(tasks.init.results.build)
@@ -268,7 +268,7 @@ spec:
         runAfter:
           - build-container
         taskRef:
-          bundle: quay.io/redhat-appstudio-tekton-catalog/task-clair-scan:0.2@sha256:00593742ff42a413c1946d8f835fad7eb510a81e2abd006be85ee0c9fc6ea4f3
+          bundle: quay.io/redhat-appstudio-tekton-catalog/task-clair-scan:0.3@sha256:e00a5b8372546b894386b3c9154ed2472887e7b014cdf1a77154a2fb3efefd82
           name: clair-scan
         when:
           - input: $(params.skip-checks)
@@ -286,7 +286,7 @@ spec:
         runAfter:
           - build-container
         taskRef:
-          bundle: quay.io/redhat-appstudio-tekton-catalog/task-sast-snyk-check:0.4@sha256:316e2b9219d039ef3701340f900b47a421a61b4ef8d1d3a2b520ff2aae1275b4
+          bundle: quay.io/redhat-appstudio-tekton-catalog/task-sast-snyk-check:0.4@sha256:a61ce3978e0d5c9f6239f4377110c0da88f115b8b204f9a292c1798e436c0382
           name: sast-snyk-check
         when:
           - input: $(params.skip-checks)
@@ -311,7 +311,7 @@ spec:
         runAfter:
           - build-container
         taskRef:
-          bundle: quay.io/redhat-appstudio-tekton-catalog/task-clamav-scan:0.3@sha256:90e0987bf3b3960b842bb751a9548c6a1c11013c48e0c71ca90c7d66ec3ed48a
+          bundle: quay.io/redhat-appstudio-tekton-catalog/task-clamav-scan:0.3@sha256:941ad1e2a94d1bc28b9300a6036842f25dca1d69ffbefa6e090ee7d125e87c41
           name: clamav-scan
         when:
           - input: $(params.skip-checks)
